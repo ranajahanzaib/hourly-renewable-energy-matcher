@@ -1,0 +1,10 @@
+[package]
+name = "hourly-optimization-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+highs.workspace = true
+serde.workspace = true
+thiserror.workspace = true

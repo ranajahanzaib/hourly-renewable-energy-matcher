@@ -1,0 +1,15 @@
+[package]
+name = "hourly-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hourly-engine"
+path = "src/main.rs"
+
+[dependencies]
+hourly-matching-engine = { path = "../matching-engine" }
+hourly-optimization-engine = { path = "../optimization-engine" }
+serde.workspace = true
+serde_json.workspace = true
