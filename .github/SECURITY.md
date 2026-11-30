@@ -2,8 +2,8 @@
 
 ## Reporting a Vulnerability
 
-Please do not report security vulnerabilities through public GitHub issues.
+Do not report security vulnerabilities through public issues or pull requests.
 
-Instead, report them via GitHub's private [Security Advisories](../../security/advisories/new) feature. Include as much detail as possible: a description of the issue, steps to reproduce, and potential impact.
+Use [GitHub private vulnerability reporting](https://github.com/ranajahanzaib/hourly-renewable-energy-matcher/security/advisories/new) to contact the maintainers. Include the affected component, impact, and steps to reproduce. Do not include real credentials or unrelated personal data.
 
-You can expect an acknowledgment within 48 hours and a resolution timeline once the issue is confirmed.
+If private vulnerability reporting is unavailable, contact the repository owner through [their GitHub profile](https://github.com/ranajahanzaib) and request a private reporting channel. Avoid disclosing exploit details publicly.

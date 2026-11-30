@@ -1,26 +1,29 @@
 ---
 name: Bug report
 about: Create a report to help us improve
-title: ''
+title: ""
 labels: bug
-assignees: ''
+assignees: ""
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**Describe the problem**
+What happened?
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. See error
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+1. Provide the command or action.
+2. Include the input or configuration needed to reproduce it (remove secrets and private data).
+3. Describe the observed result.
+
+**Expected result**
+What should have happened?
 
 **Environment**
-- OS: [e.g. macOS 26.4.1, Windows 11, Ubuntu 24.04.4]
-- Version: [e.g. 1.0.0]
+
+- Operating system and version:
+- Project version or commit:
+- Relevant runtime versions (Rust, Python, Node.js):
 
 **Additional context**
 Add any other context or screenshots here.

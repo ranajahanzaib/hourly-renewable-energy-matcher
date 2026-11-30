@@ -1,10 +1,13 @@
-Fixes #<issue_number_goes_here>
+<!-- Link a related issue when one exists. -->
 
-> It's a good idea to open an issue first for discussion.
+## Summary
 
-**Description**
-A brief summary of what this PR does and why.
+<!-- Describe the change and its motivation. -->
 
-- [ ] Tests pass
-- [ ] README updated if needed
-- [ ] No breaking changes (or described below)
+## Verification
+
+<!-- List commands run and any checks not run. -->
+
+## Compatibility or data considerations
+
+<!-- Note breaking changes, source-data limitations, or migration needs. -->

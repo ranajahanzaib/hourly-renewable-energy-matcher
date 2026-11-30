@@ -1,0 +1,5 @@
+# Battery dispatch baseline
+
+The Rust crate includes a deterministic greedy, renewable-only dispatch baseline. It charges from interval renewable surplus and discharges into the same interval's residual load. Charge and discharge energy are bounded by MW limits multiplied by interval duration, and state of charge is bounded by configured MWh capacity. Charge and discharge efficiencies are applied on the appropriate side of the energy balance. The baseline cannot charge from the grid, has no self-discharge/degradation, and requires zero initial SOC so it cannot create a free energy/attribute balance. An optional terminal SOC is enforced; the greedy dispatch reports an error if it cannot meet it.
+
+This model is an ex-post baseline; it is not an optimizer or real-time controller. Battery configuration is available in the Rust engine but is not exposed by the API or user interface. The engine test fixtures cover lossless energy shifting and the 90% × 90% efficiency case, including 0.9 MWh stored and 0.81 MWh delivered.

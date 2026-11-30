@@ -1,46 +1,33 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions are welcome. Open an issue to discuss a substantial change before beginning work. Smaller fixes can be submitted directly as pull requests.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development setup
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Install the prerequisites listed in the [README](README.md), then run:
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```bash
+make setup
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+Run the checks before submitting a change:
 
-   ```bash
-   git checkout -b feature-name
-   ```
+```bash
+make test
+make lint
+cd apps/web && pnpm build
+```
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+## Pull requests
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+- Keep changes focused and describe the behavior they change.
+- Add or update tests when behavior changes.
+- Update user-facing documentation when commands, limitations, or outputs change.
+- Include test results and note any checks that could not be run.
+- Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+Use the pull request template to summarize the change and its verification.
 
-6. **Push Changes**: Push your changes to your fork:
+## Reporting issues
 
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Use the GitHub issue templates to report reproducible bugs or propose features. Do not include credentials, private data, or security-sensitive details in public issues. Follow [SECURITY.md](.github/SECURITY.md) to report vulnerabilities.
