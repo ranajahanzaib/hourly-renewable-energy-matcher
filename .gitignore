@@ -20,6 +20,7 @@ test/tmp/**
 build
 dist
 .next
+.next-preview
 target
 .out
 
@@ -72,5 +73,19 @@ yarn-error.log*
 
 # Python
 venv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
 
 PLAN.md
+
+reference-designs/
+.pnpm-store/
+data/demo/generated/
+data/raw/
+data/processed/
+
+.pytest_cache
+.ruff_cache

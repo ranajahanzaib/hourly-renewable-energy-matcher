@@ -1,0 +1,15 @@
+.git
+.venv
+.pytest_cache
+.ruff_cache
+.next
+node_modules
+target
+reference-designs
+data/raw
+data/processed
+data/demo/generated
+.env
+.env.*
+!.env.example
+*.log

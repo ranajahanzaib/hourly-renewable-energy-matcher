@@ -1,0 +1,26 @@
+[project]
+name = "hourly-renewable-energy-matcher"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "polars>=2.2.0",
+    "numpy>=2.5.5",
+    "pyarrow>=26.0.1",
+    "httpx>=0.29.0",
+    "sqlalchemy>=2.1.9",
+    "alembic>=1.20.1",
+    "psycopg[binary]>=3.3.9",
+    "duckdb>=2.0.1",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
