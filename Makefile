@@ -9,7 +9,7 @@ ENTSOE_REGION_ID ?= DE_LU
 ENTSOE_DOMAIN_EIC ?=
 export UV_CACHE_DIR CARGO_HOME
 
-.PHONY: setup dev demo ingest entsoe process experiment migrate docker-up docker-down test build lint
+.PHONY: setup dev engine-build demo ingest entsoe process experiment migrate docker-up docker-down test build lint
 
 setup:
 	uv sync --locked
@@ -25,7 +25,10 @@ api-dev:
 web-dev:
 	cd apps/web && pnpm exec next dev --webpack --port $(WEB_PORT)
 
-demo:
+engine-build:
+	cargo build -p hourly-engine --locked
+
+demo: engine-build
 	uv run python -m python.ingestion.demo
 
 ingest:
