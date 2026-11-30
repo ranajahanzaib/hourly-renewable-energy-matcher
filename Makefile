@@ -49,7 +49,7 @@ docker-up:
 docker-down:
 	docker compose down
 
-test:
+test: demo
 	RUSTDOC="$$(rustup which rustdoc)" cargo test --workspace --locked
 	uv run pytest
 

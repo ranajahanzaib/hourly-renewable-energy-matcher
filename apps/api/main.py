@@ -1390,7 +1390,14 @@ def cancel_optimization_job(job_id: str):
         if event is None:
             raise HTTPException(409, "This job is not active in the current API process.")
         event.set()
-    return _job_record(_update_job(job_id, status="cancelling"))
+        record = _optimization_live.get(job_id)
+        if record is None:
+            raise HTTPException(404, "optimization job not found")
+        record.update(status="cancelling")
+        record["updated_at_utc"] = datetime.now(UTC).isoformat()
+        snapshot = dict(record)
+        _persist_job(snapshot)
+    return _job_record(snapshot)
 
 
 @app.get("/api/v1/optimization/jobs/{job_id}/solutions")
