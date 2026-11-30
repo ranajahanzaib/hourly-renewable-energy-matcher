@@ -2,32 +2,61 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: "22"
 
-      # Uncomment and adjust the steps below to match your project's setup
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: "10.6.3"
 
-      # - name: Install dependencies
-      #   run: npm ci
+      - name: Check for leaked secrets
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
 
-      # - name: Lint
-      #   run: npm run lint
+      - name: Install Python dependencies
+        run: uv sync --locked
 
-      # - name: Run tests
-      #   run: npm test
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
 
-      # - name: Build
-      #   run: npm run build
+      - name: Test Rust and Python
+        run: make test
+
+      - name: Lint Rust and Python
+        run: make lint
+
+      - name: Build web application
+        run: pnpm --dir apps/web build
