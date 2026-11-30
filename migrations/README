@@ -1,0 +1,2 @@
+Alembic migration environment for the operational metadata database. Run
+`make migrate` from the repository root after setting `DATABASE_URL`.

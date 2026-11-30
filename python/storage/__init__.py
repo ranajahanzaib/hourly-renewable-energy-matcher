@@ -1,0 +1,1 @@
+"""Operational metadata persistence."""
